@@ -108,7 +108,7 @@ public class QueryTests(TestFactory factory) : IntegrationTest(factory)
 
         var result = await DbContext.Stores
             .WithSpecification(spec)
-            .ToListAsync();
+            .ToListAsync(TestContext.Current.CancellationToken);
 
         result.Should().ContainSingle();
         result[0].Name.Should().Be(validStoreName);
@@ -150,7 +150,7 @@ public class QueryTests(TestFactory factory) : IntegrationTest(factory)
 
         var result = await DbContext.Countries
             .WithSpecification(spec)
-            .ToListAsync();
+            .ToListAsync(TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Should().BeEquivalentTo(expected);
@@ -205,7 +205,7 @@ public class QueryTests(TestFactory factory) : IntegrationTest(factory)
 
         var result = await DbContext.Products
             .WithSpecification(spec)
-            .ToListAsync();
+            .ToListAsync(TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Should().BeEquivalentTo(expected);

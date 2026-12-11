@@ -4,16 +4,17 @@ public class IntegrationTest(TestFactory testFactory) : IAsyncLifetime
 {
     protected TestDbContext DbContext { get; private set; } = default!;
 
-    public Task InitializeAsync()
+    public ValueTask InitializeAsync()
     {
         DbContext = new TestDbContext(testFactory.DbContextOptions);
-        return Task.CompletedTask;
+        return ValueTask.CompletedTask;
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         await DbContext.DisposeAsync();
         await testFactory.ResetDatabase();
+        GC.SuppressFinalize(this);
     }
 
     public async Task SeedAsync<TEntity>(TEntity entity) where TEntity : class

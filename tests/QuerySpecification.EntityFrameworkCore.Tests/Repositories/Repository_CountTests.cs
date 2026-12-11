@@ -10,7 +10,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
     {
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.CountAsync();
+        var result = await repo.CountAsync(TestContext.Current.CancellationToken);
 
         result.Should().Be(0);
     }
@@ -28,7 +28,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
 
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.CountAsync();
+        var result = await repo.CountAsync(TestContext.Current.CancellationToken);
 
         result.Should().Be(expected.Count);
     }
@@ -55,7 +55,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.CountAsync(spec);
+        var result = await repo.CountAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().Be(expected.Count);
     }
@@ -75,7 +75,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.CountAsync(spec);
+        var result = await repo.CountAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().Be(0);
     }
@@ -105,7 +105,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == "b")
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.CountAsync(spec);
+        var result = await repo.CountAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().Be(expected.Count);
     }
@@ -134,7 +134,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
             .Skip(1)
             .Take(1);
 
-        var result = await repo.CountAsync(spec);
+        var result = await repo.CountAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().Be(expected.Count);
 
@@ -170,7 +170,7 @@ public class Repository_CountTests(TestFactory factory) : IntegrationTest(factor
             .Take(1)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.CountAsync(spec);
+        var result = await repo.CountAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().Be(expected.Count);
 

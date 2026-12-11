@@ -19,7 +19,7 @@ public class TestFactory : IAsyncLifetime
 
     public Task ResetDatabase() => _respawner.ResetAsync(_dbConnection);
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         using (var localDB = new SqlLocalDbApi())
         {
@@ -32,7 +32,12 @@ public class TestFactory : IAsyncLifetime
             }
             else
             {
-                _connectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=QuerySpecificationTestsDB;Integrated Security=SSPI;TrustServerCertificate=True;";
+#if NET10_0
+                var dbName = "QuerySpecificationTestsDB" + "_net10";
+#else
+                var dbName = "QuerySpecificationTestsDB" + "_net11";
+#endif
+                _connectionString = $"Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog={dbName};Integrated Security=SSPI;TrustServerCertificate=True;";
                 _dbConnection = new SqlConnection(_connectionString);
             }
         }
@@ -60,7 +65,7 @@ public class TestFactory : IAsyncLifetime
         await ResetDatabase();
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         if (_dbConnection is not null)
         {
@@ -77,6 +82,8 @@ public class TestFactory : IAsyncLifetime
             //using var dbContext = new TestDbContext(DbContextOptions);
             //await dbContext.Database.EnsureDeletedAsync();
         }
+
+        GC.SuppressFinalize(this);
     }
 
     private static MsSqlContainer CreateContainer() =>

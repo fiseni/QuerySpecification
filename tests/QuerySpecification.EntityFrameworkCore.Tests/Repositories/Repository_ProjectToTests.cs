@@ -34,7 +34,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Where(x => x.Name == "b")
             .OrderBy(x => x.No);
 
-        var result = await repo.ProjectToFirstAsync<CountryDto>(spec);
+        var result = await repo.ProjectToFirstAsync<CountryDto>(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Should().Be(expected);
@@ -59,7 +59,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Where(x => x.Name == "x")
             .OrderBy(x => x.No);
 
-        var result = () => repo.ProjectToFirstAsync<CountryDto>(spec);
+        var result = () => repo.ProjectToFirstAsync<CountryDto>(spec, TestContext.Current.CancellationToken);
 
         await result.Should().ThrowAsync<EntityNotFoundException>();
     }
@@ -84,7 +84,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Where(x => x.Name == "b")
             .OrderBy(x => x.No);
 
-        var result = await repo.ProjectToFirstOrDefaultAsync<CountryDto>(spec);
+        var result = await repo.ProjectToFirstOrDefaultAsync<CountryDto>(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Should().Be(expected);
@@ -109,7 +109,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Where(x => x.Name == "x")
             .OrderBy(x => x.No);
 
-        var result = await repo.ProjectToFirstOrDefaultAsync<CountryDto>(spec);
+        var result = await repo.ProjectToFirstOrDefaultAsync<CountryDto>(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeNull();
     }
@@ -139,7 +139,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Where(x => x.Name == "b")
             .OrderBy(x => x.No);
 
-        var result = await repo.ProjectToListAsync<CountryDto>(spec);
+        var result = await repo.ProjectToListAsync<CountryDto>(spec, TestContext.Current.CancellationToken);
 
         result.Should().Equal(expected);
     }
@@ -169,7 +169,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Where(x => x.Name == "b")
             .OrderBy(x => x.No);
 
-        var result = await repo.ProjectToListAsync<CountryDto>(spec, filter);
+        var result = await repo.ProjectToListAsync<CountryDto>(spec, filter, TestContext.Current.CancellationToken);
 
         result.Should().BeOfType<PagedResult<CountryDto>>();
         result.Pagination.Page.Should().Be(filter.Page);
@@ -204,7 +204,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
             .Skip(1)
             .Take(2);
 
-        var result = await repo.ProjectToListAsync<CountryDto>(spec, filter);
+        var result = await repo.ProjectToListAsync<CountryDto>(spec, filter, TestContext.Current.CancellationToken);
 
         result.Should().BeOfType<PagedResult<CountryDto>>();
         result.Pagination.Page.Should().Be(filter.Page);
@@ -240,7 +240,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.ProjectToDictionaryAsync<CountryDto, int>(spec, x => x.No);
+        var result = await repo.ProjectToDictionaryAsync<CountryDto, int>(spec, x => x.No, TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Should().BeEquivalentTo(expected);
@@ -261,7 +261,7 @@ public class Repository_ProjectToTests(TestFactory factory) : IntegrationTest(fa
         spec.Query
             .Where(x => x.Name == "x");
 
-        var result = await repo.ProjectToDictionaryAsync<CountryDto, int>(spec, x => x.No);
+        var result = await repo.ProjectToDictionaryAsync<CountryDto, int>(spec, x => x.No, TestContext.Current.CancellationToken);
 
         result.Should().BeEmpty();
     }

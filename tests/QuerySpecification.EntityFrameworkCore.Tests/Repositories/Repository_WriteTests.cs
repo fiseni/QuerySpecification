@@ -12,10 +12,10 @@ public class Repository_WriteTests(TestFactory factory) : IntegrationTest(factor
             Name = Guid.NewGuid().ToString(),
         };
 
-        await repo.AddAsync(country);
+        await repo.AddAsync(country, TestContext.Current.CancellationToken);
         DbContext.ChangeTracker.Clear();
 
-        var countriesInDb = await DbContext.Countries.IgnoreQueryFilters().ToListAsync();
+        var countriesInDb = await DbContext.Countries.IgnoreQueryFilters().ToListAsync(TestContext.Current.CancellationToken);
         countriesInDb.Should().ContainSingle();
         countriesInDb.First().Name.Should().Be(country.Name);
     }
@@ -31,10 +31,10 @@ public class Repository_WriteTests(TestFactory factory) : IntegrationTest(factor
             new Country { Name = Guid.NewGuid().ToString() },
         };
 
-        await repo.AddRangeAsync(countries);
+        await repo.AddRangeAsync(countries, TestContext.Current.CancellationToken);
         DbContext.ChangeTracker.Clear();
 
-        var countriesInDb = await DbContext.Countries.ToListAsync();
+        var countriesInDb = await DbContext.Countries.ToListAsync(TestContext.Current.CancellationToken);
         countriesInDb.Should().HaveCount(3);
         countriesInDb.Select(x => x.Name).Should().BeEquivalentTo(countries.Select(x => x.Name));
     }
@@ -49,12 +49,12 @@ public class Repository_WriteTests(TestFactory factory) : IntegrationTest(factor
         };
         await SeedAsync(country);
 
-        country = await DbContext.Countries.FirstAsync();
+        country = await DbContext.Countries.FirstAsync(TestContext.Current.CancellationToken);
         country.Name = Guid.NewGuid().ToString();
-        await repo.UpdateAsync(country);
+        await repo.UpdateAsync(country, TestContext.Current.CancellationToken);
         DbContext.ChangeTracker.Clear();
 
-        var countriesInDb = await DbContext.Countries.ToListAsync();
+        var countriesInDb = await DbContext.Countries.ToListAsync(TestContext.Current.CancellationToken);
         countriesInDb.Should().NotBeNull();
         countriesInDb.Should().ContainSingle();
         countriesInDb.First().Name.Should().Be(country.Name);
@@ -70,11 +70,11 @@ public class Repository_WriteTests(TestFactory factory) : IntegrationTest(factor
         };
         await SeedAsync(country);
 
-        var countryInDb = await DbContext.Countries.FirstAsync();
-        await repo.DeleteAsync(countryInDb);
+        var countryInDb = await DbContext.Countries.FirstAsync(TestContext.Current.CancellationToken);
+        await repo.DeleteAsync(countryInDb, TestContext.Current.CancellationToken);
         DbContext.ChangeTracker.Clear();
 
-        var countriesInDb = await DbContext.Countries.ToListAsync();
+        var countriesInDb = await DbContext.Countries.ToListAsync(TestContext.Current.CancellationToken);
         countriesInDb.Should().BeEmpty();
     }
 
@@ -90,11 +90,11 @@ public class Repository_WriteTests(TestFactory factory) : IntegrationTest(factor
         };
         await SeedRangeAsync(countries);
 
-        var countriesInDb = await DbContext.Countries.ToListAsync();
-        await repo.DeleteRangeAsync(countriesInDb);
+        var countriesInDb = await DbContext.Countries.ToListAsync(TestContext.Current.CancellationToken);
+        await repo.DeleteRangeAsync(countriesInDb, TestContext.Current.CancellationToken);
         DbContext.ChangeTracker.Clear();
 
-        countriesInDb = await DbContext.Countries.ToListAsync();
+        countriesInDb = await DbContext.Countries.ToListAsync(TestContext.Current.CancellationToken);
         countriesInDb.Should().BeEmpty();
     }
 }

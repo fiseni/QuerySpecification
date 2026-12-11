@@ -10,7 +10,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
     {
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.AnyAsync();
+        var result = await repo.AnyAsync(TestContext.Current.CancellationToken);
 
         result.Should().BeFalse();
     }
@@ -28,7 +28,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
 
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.AnyAsync();
+        var result = await repo.AnyAsync(TestContext.Current.CancellationToken);
 
         result.Should().BeTrue();
     }
@@ -55,7 +55,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.AnyAsync(spec);
+        var result = await repo.AnyAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeTrue();
     }
@@ -75,7 +75,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.AnyAsync(spec);
+        var result = await repo.AnyAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeFalse();
     }
@@ -105,7 +105,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
             .Where(x => x.Name == "b")
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.AnyAsync(spec);
+        var result = await repo.AnyAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeTrue();
     }
@@ -134,7 +134,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
             .Skip(3)
             .Take(1);
 
-        var result = await repo.AnyAsync(spec);
+        var result = await repo.AnyAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeTrue();
 
@@ -170,7 +170,7 @@ public class Repository_AnyTests(TestFactory factory) : IntegrationTest(factory)
             .Take(1)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.AnyAsync(spec);
+        var result = await repo.AnyAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeTrue();
 

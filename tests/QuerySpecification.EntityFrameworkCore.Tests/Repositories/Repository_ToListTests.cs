@@ -18,7 +18,7 @@ public class Repository_ToListTests(TestFactory factory) : IntegrationTest(facto
 
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.ToListAsync();
+        var result = await repo.ToListAsync(TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Should().BeEquivalentTo(expected);
@@ -46,7 +46,7 @@ public class Repository_ToListTests(TestFactory factory) : IntegrationTest(facto
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.ToListAsync(spec);
+        var result = await repo.ToListAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Should().BeEquivalentTo(expected);
@@ -77,7 +77,7 @@ public class Repository_ToListTests(TestFactory factory) : IntegrationTest(facto
             .Where(x => x.Name == "b")
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.ToListAsync(spec);
+        var result = await repo.ToListAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Should().BeEquivalentTo(expected);

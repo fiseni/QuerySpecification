@@ -18,7 +18,7 @@ public class Repository_ToDictionaryTests(TestFactory factory) : IntegrationTest
 
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.ToDictionaryAsync(x => x.Id);
+        var result = await repo.ToDictionaryAsync(x => x.Id, TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Values.Should().BeEquivalentTo(expected);
@@ -46,7 +46,7 @@ public class Repository_ToDictionaryTests(TestFactory factory) : IntegrationTest
         spec.Query
             .Where(x => x.Name == "b");
 
-        var result = await repo.ToDictionaryAsync(spec, x => x.Id);
+        var result = await repo.ToDictionaryAsync(spec, x => x.Id, TestContext.Current.CancellationToken);
 
         result.Should().HaveSameCount(expected);
         result.Values.Should().BeEquivalentTo(expected);
@@ -75,7 +75,7 @@ public class Repository_ToDictionaryTests(TestFactory factory) : IntegrationTest
             .Where(x => x.Name == "b")
             .Select(x => new CountryDto(x.Id, x.Name));
 
-        var result = await repo.ToDictionaryAsync(spec, x => x.Id);
+        var result = await repo.ToDictionaryAsync(spec, x => x.Id, TestContext.Current.CancellationToken);
 
         result.Should().HaveCount(seeded.Count);
         result.Values.Should().AllSatisfy(dto => dto.Name.Should().Be("b"));

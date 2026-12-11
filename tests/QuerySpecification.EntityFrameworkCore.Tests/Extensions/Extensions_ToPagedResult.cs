@@ -29,7 +29,7 @@ public class Extensions_ToPagedResult(TestFactory factory) : IntegrationTest(fac
             .Where(x => x.Name == "b")
             .OrderBy(x => x.No)
             .Select(x => new CountryDto(x.No, x.Name))
-            .ToPagedResultAsync(filter);
+            .ToPagedResultAsync(filter, TestContext.Current.CancellationToken);
 
         result.Should().BeOfType<PagedResult<CountryDto>>();
         result.Pagination.Page.Should().Be(filter.Page);
@@ -63,7 +63,7 @@ public class Extensions_ToPagedResult(TestFactory factory) : IntegrationTest(fac
             .Where(x => x.Name == "b")
             .OrderBy(x => x.No)
             .Select(x => new CountryDto(x.No, x.Name))
-            .ToPagedResultAsync(filter, paginationSettings);
+            .ToPagedResultAsync(filter, paginationSettings, TestContext.Current.CancellationToken);
 
         result.Should().BeOfType<PagedResult<CountryDto>>();
         result.Pagination.Page.Should().Be(filter.Page);
@@ -98,7 +98,7 @@ public class Extensions_ToPagedResult(TestFactory factory) : IntegrationTest(fac
             .Select(x => new CountryDto(x.No, x.Name))
             .Skip(1)
             .Take(2)
-            .ToPagedResultAsync(filter);
+            .ToPagedResultAsync(filter, TestContext.Current.CancellationToken);
 
         result.Should().BeOfType<PagedResult<CountryDto>>();
         result.Pagination.Page.Should().Be(PaginationSettings.Default.DefaultPage);

@@ -21,7 +21,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == expected.Name);
 
-        var result = await repo.FirstAsync(spec);
+        var result = await repo.FirstAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Name.Should().Be(expected.Name);
@@ -37,7 +37,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == expected.Name);
 
-        var result = () => repo.FirstAsync(spec);
+        var result = () => repo.FirstAsync(spec, TestContext.Current.CancellationToken);
 
         await result.Should().ThrowAsync<EntityNotFoundException>();
     }
@@ -59,7 +59,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.FirstAsync(spec);
+        var result = await repo.FirstAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Should().Be(expected);
@@ -76,7 +76,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = () => repo.FirstAsync(spec);
+        var result = () => repo.FirstAsync(spec, TestContext.Current.CancellationToken);
 
         await result.Should().ThrowAsync<EntityNotFoundException>();
     }
@@ -97,7 +97,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == expected.Name);
 
-        var result = await repo.FirstOrDefaultAsync(spec);
+        var result = await repo.FirstOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result!.Name.Should().Be(expected.Name);
@@ -113,7 +113,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == expected.Name);
 
-        var result = await repo.FirstOrDefaultAsync(spec);
+        var result = await repo.FirstOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeNull();
     }
@@ -135,7 +135,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.FirstOrDefaultAsync(spec);
+        var result = await repo.FirstOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Should().Be(expected);
@@ -152,7 +152,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.FirstOrDefaultAsync(spec);
+        var result = await repo.FirstOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeNull();
     }
@@ -173,7 +173,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == expected.Name);
 
-        var result = await repo.SingleOrDefaultAsync(spec);
+        var result = await repo.SingleOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result!.Name.Should().Be(expected.Name);
@@ -189,7 +189,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
         spec.Query
             .Where(x => x.Name == expected.Name);
 
-        var result = await repo.SingleOrDefaultAsync(spec);
+        var result = await repo.SingleOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeNull();
     }
@@ -233,7 +233,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.SingleOrDefaultAsync(spec);
+        var result = await repo.SingleOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Should().Be(expected);
@@ -250,7 +250,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = await repo.SingleOrDefaultAsync(spec);
+        var result = await repo.SingleOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         result.Should().BeNull();
     }
@@ -273,7 +273,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
             .Where(x => x.Name == expected.Name)
             .Select(x => new CountryDto(x.Name));
 
-        var result = () => repo.SingleOrDefaultAsync(spec);
+        var result = () => repo.SingleOrDefaultAsync(spec, TestContext.Current.CancellationToken);
 
         await result.Should().ThrowAsync<Exception>();
     }
@@ -291,7 +291,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
 
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.FindAsync(expected.Id);
+        var result = await repo.FindAsync(expected.Id, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result!.Name.Should().Be(expected.Name);
@@ -310,8 +310,8 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
 
         var repo = new Repository<Country>(DbContext);
 
-        var countryInTracker = await DbContext.Countries.FirstAsync(x => x.Id == expected.Id);
-        var result = await repo.FindAsync(expected.Id);
+        var countryInTracker = await DbContext.Countries.FirstAsync(x => x.Id == expected.Id, TestContext.Current.CancellationToken);
+        var result = await repo.FindAsync(expected.Id, TestContext.Current.CancellationToken);
 
         result.Should().NotBeNull();
         result.Should().BeSameAs(countryInTracker);
@@ -322,7 +322,7 @@ public class Repository_FirstTests(TestFactory factory) : IntegrationTest(factor
     {
         var repo = new Repository<Country>(DbContext);
 
-        var result = await repo.FindAsync(99);
+        var result = await repo.FindAsync(99, TestContext.Current.CancellationToken);
 
         result.Should().BeNull();
     }
