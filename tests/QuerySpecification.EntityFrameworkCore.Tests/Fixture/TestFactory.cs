@@ -40,7 +40,7 @@ public class TestFactory : IAsyncLifetime
         Console.WriteLine($"Connection string: {_connectionString}");
 
         DbContextOptions = new DbContextOptionsBuilder<TestDbContext>()
-            .UseSqlServer(_connectionString)
+            .UseSqlServer(_connectionString, o => o.UseCompatibilityLevel(150)) // LocalDB may be SQL Server 2019, which lacks LEAST
             .EnableDetailedErrors()
             .EnableSensitiveDataLogging()
             .Options;
