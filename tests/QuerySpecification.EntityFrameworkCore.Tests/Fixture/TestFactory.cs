@@ -64,6 +64,7 @@ public class TestFactory : IAsyncLifetime
     {
         if (_dbConnection is not null)
         {
+            await _dbConnection.CloseAsync();
             await _dbConnection.DisposeAsync();
         }
 
@@ -80,7 +81,6 @@ public class TestFactory : IAsyncLifetime
 
     private static MsSqlContainer CreateContainer() =>
         new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
-            .WithName("QuerySpecificationTestsDB")
             .WithPassword("P@ssW0rd!")
             .Build();
 }
