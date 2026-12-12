@@ -14,7 +14,7 @@ find . -type d -name TestResultsReport -exec rm -rf {} \; > /dev/null 2>&1
 testtarget="$1"
 
 if [ "$testtarget" = "" ]; then
-testtarget="*.slnx"
+testtarget="ci.slnf"
 fi
 
 dotnet build $testtarget --configuration Release
