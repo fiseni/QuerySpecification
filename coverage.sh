@@ -18,7 +18,7 @@ testtarget="*.slnx"
 fi
 
 dotnet build $testtarget --configuration Release
-dotnet test $testtarget --configuration Release --no-build --no-restore --coverlet --coverlet-output-format opencover
+dotnet test $testtarget --configuration Release --no-build --no-restore --coverlet
 
 reportgenerator \
     -reports:"TestResults/coverage.opencover.*.xml" \

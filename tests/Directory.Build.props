@@ -24,7 +24,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Shared coverlet.MTP settings. Without it, coverlet's dynamic exclusions drop the libraries under test. -->
     <None Include="$(MSBuildThisFileDirectory)testconfig.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(MSBuildThisFileDirectory)xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

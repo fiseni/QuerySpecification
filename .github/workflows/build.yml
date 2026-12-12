@@ -20,7 +20,7 @@ jobs:
     - name: Build
       run: dotnet build --configuration Release
     - name: Test
-      run: dotnet test --configuration Release --no-build --no-restore --coverlet --coverlet-output-format opencover
+      run: dotnet test --configuration Release --no-build --no-restore --coverlet
     - name: ReportGenerator
       uses: danielpalme/ReportGenerator-GitHub-Action@5.6.3
       with:
