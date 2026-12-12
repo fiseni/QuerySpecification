@@ -3,7 +3,7 @@
 
 |||
 |:---|:---|
-| Generated on: | 12/12/2026 - 13:25:45 |
+| Generated on: | 12/12/2026 - 14:41:11 |
 | Parser: | MultiReport (6x OpenCover) |
 | Assemblies: | 2 |
 | Classes: | 58 |
@@ -17,7 +17,7 @@
 | Covered branches: | 569 |
 | Total branches: | 596 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
-| Tag: | 98_48979479963 |
+| Tag: | 99_48986724872 |
 
 </details>
 
