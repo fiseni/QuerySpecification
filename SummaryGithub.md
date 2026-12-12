@@ -3,31 +3,32 @@
 
 |||
 |:---|:---|
-| Generated on: | 12/11/2026 - 23:37:01 |
+| Generated on: | 12/12/2026 - 12:37:05 |
 | Parser: | MultiReport (6x OpenCover) |
 | Assemblies: | 2 |
-| Classes: | 56 |
-| Files: | 56 |
-| **Line coverage:** | 99.6% (1211 of 1215) |
-| Covered lines: | 1211 |
-| Uncovered lines: | 4 |
-| Coverable lines: | 1215 |
-| Total lines: | 5073 |
-| **Branch coverage:** | 96.5% (525 of 544) |
-| Covered branches: | 525 |
-| Total branches: | 544 |
+| Classes: | 58 |
+| Files: | 57 |
+| **Line coverage:** | 98.8% (1248 of 1262) |
+| Covered lines: | 1248 |
+| Uncovered lines: | 14 |
+| Coverable lines: | 1262 |
+| Total lines: | 5090 |
+| **Branch coverage:** | 95.4% (569 of 596) |
+| Covered branches: | 569 |
+| Total branches: | 596 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
-| Tag: | 95_48899148189 |
+| Tag: | 96_48974894597 |
 
 </details>
 
 ## Coverage
-<details><summary>Pozitron.QuerySpecification - 99.5%</summary>
+<details><summary>Pozitron.QuerySpecification - 98.4%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Pozitron.QuerySpecification**|**99.5%**|**97%**|
+|**Pozitron.QuerySpecification**|**98.4%**|**95.4%**|
 |Pozitron.QuerySpecification.ConcurrentSelectorsException|100%||
+|Pozitron.QuerySpecification.DiscoveryAttribute|100%||
 |Pozitron.QuerySpecification.EntityNotFoundException|100%||
 |Pozitron.QuerySpecification.IncludableSpecificationBuilder`2|100%||
 |Pozitron.QuerySpecification.IncludableSpecificationBuilder`3|100%||
@@ -46,6 +47,7 @@
 |Pozitron.QuerySpecification.Pagination|100%|100%|
 |Pozitron.QuerySpecification.PaginationExtensions|100%|100%|
 |Pozitron.QuerySpecification.PaginationSettings|100%||
+|Pozitron.QuerySpecification.PagingFilter|100%||
 |Pozitron.QuerySpecification.SelectorNotFoundException|100%||
 |Pozitron.QuerySpecification.SpecAutoDiscoveryAttribute|100%||
 |Pozitron.QuerySpecification.SpecAutoDiscoveryException|100%||
@@ -62,7 +64,7 @@
 |Pozitron.QuerySpecification.SpecLikeCompiled`1|100%||
 |Pozitron.QuerySpecification.SpecPaging|100%||
 |Pozitron.QuerySpecification.SpecSelectIterator`2|100%|100%|
-|Pozitron.QuerySpecification.TypeDiscovery|96.2%|88.8%|
+|Pozitron.QuerySpecification.TypeDiscovery|87%|79.1%|
 |Pozitron.QuerySpecification.WhereEvaluator|100%|83.3%|
 |Pozitron.QuerySpecification.WhereExpression`1|100%||
 |Pozitron.QuerySpecification.WhereExpressionCompiled`1|100%||
@@ -73,14 +75,14 @@
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Pozitron.QuerySpecification.EntityFrameworkCore**|**100%**|**94.4%**|
+|**Pozitron.QuerySpecification.EntityFrameworkCore**|**100%**|**95.3%**|
 |Pozitron.QuerySpecification.AsNoTrackingEvaluator|100%|100%|
 |Pozitron.QuerySpecification.AsNoTrackingWithIdentityResolutionEvaluator|100%|100%|
 |Pozitron.QuerySpecification.AsSplitQueryEvaluator|100%|100%|
 |Pozitron.QuerySpecification.AsTrackingEvaluator|100%|100%|
 |Pozitron.QuerySpecification.IgnoreAutoIncludesEvaluator|100%|100%|
 |Pozitron.QuerySpecification.IgnoreQueryFiltersEvaluator|100%|100%|
-|Pozitron.QuerySpecification.IncludeEvaluator|100%|85.7%|
+|Pozitron.QuerySpecification.IncludeEvaluator|100%|94.4%|
 |Pozitron.QuerySpecification.IncludeStringEvaluator|100%|83.3%|
 |Pozitron.QuerySpecification.IQueryableExtensions|100%|100%|
 |Pozitron.QuerySpecification.LikeEvaluator|100%|100%|
