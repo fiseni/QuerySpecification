@@ -2,7 +2,7 @@
   "platformOptions": {
     "Coverlet": {
       "include": "[Pozitron.QuerySpecification*]*",
-      "excludeByAttribute": "ExcludeFromCodeCoverage,ExcludeFromCodeCoverageAttribute,GeneratedCodeAttribute,CompilerGeneratedAttribute",
+      "excludeByAttribute": "ExcludeFromCodeCoverage,ExcludeFromCodeCoverageAttribute",
       "format": "opencover"
     }
   }
