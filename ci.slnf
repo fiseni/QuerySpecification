@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "QuerySpecification.slnx",
+    "projects": [
+      "src\\QuerySpecification.EntityFrameworkCore\\QuerySpecification.EntityFrameworkCore.csproj",
+      "src\\QuerySpecification\\QuerySpecification.csproj",
+      "tests\\QuerySpecification.AutoDiscovery.Tests\\QuerySpecification.AutoDiscovery.Tests.csproj",
+      "tests\\QuerySpecification.EntityFrameworkCore.Tests\\QuerySpecification.EntityFrameworkCore.Tests.csproj",
+      "tests\\QuerySpecification.Tests\\QuerySpecification.Tests.csproj"
+    ]
+  }
+}

@@ -18,9 +18,9 @@ jobs:
       with:
         dotnet-version: 11.x
     - name: Build
-      run: dotnet build --configuration Release
+      run: dotnet build ci.slnf -c Release
     - name: Test
-      run: dotnet test --configuration Release --no-build --no-restore --coverlet
+      run: dotnet test ci.slnf -c Release --no-restore --no-build --coverlet
     - name: ReportGenerator
       uses: danielpalme/ReportGenerator-GitHub-Action@5.6.3
       with:
